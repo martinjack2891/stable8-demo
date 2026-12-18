@@ -1,0 +1,38 @@
+name: Racing feed
+
+on:
+  schedule:
+    - cron: "*/30 9-22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: racing-feed
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch racecards and results
+        env:
+          RACING_API_KEY: ${{ secrets.RACING_API_KEY }}
+          RACING_API_SECRET: ${{ secrets.RACING_API_SECRET }}
+        run: node scripts/fetch-racing.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "racing-feed"
+          git config user.email "racing-feed@users.noreply.github.com"
+          git add data/racecards.json data/results.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "Update racecards and results"
+            git push
+          fi

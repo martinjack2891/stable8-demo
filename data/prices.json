@@ -1,0 +1,7 @@
+{
+  "date": "",
+  "updatedBy": "",
+  "updatedAt": "",
+  "note": "Enter the daily prices here. Key each race by course and off time, and each runner by name, with the price as a fraction (for example 5/1).",
+  "races": []
+}
