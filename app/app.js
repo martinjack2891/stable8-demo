@@ -109,7 +109,7 @@ function renderHome() {
     ${daySwitch()}
     <h1>${esc(day().label)}</h1>
     <p class="muted">${day().meetings.length} meetings · ${races.length} races. Tap a horse for form. Tap a price to add it to your slip.</p>
-    <a class="meet" href="../join/?from=app"><div class="row"><strong>Join Stable8</strong><span>Register</span></div><p class="meta">Email and 18+ only. Payment is on Whop.</p></a>
+    <a class="meet" href="../pay/?from=app"><div class="row"><strong>Pay for premium</strong><span>Pay</span></div><p class="meta">Confirm you are 18 or over, then pay directly.</p></a>
     ${festival.length ? `<div class="banner"><strong>Festival cards</strong><p class="meta">${festival.map((m) => esc(m.name)).join(' and ')} are on this card.</p><a class="meet" href="#festival">Open festival cards</a></div>` : ''}
     ${next ? `<h2>First race</h2><a class="race" href="#race/${next.id}"><div class="row"><strong>${esc(next.time)} ${esc(next.meeting)}</strong><span>${next.runners.filter((h) => !h.nr).length} runners</span></div><p class="meta">${esc(next.name)}</p></a>` : '<p>No races on this card.</p>'}
     <h2>Meetings</h2>
