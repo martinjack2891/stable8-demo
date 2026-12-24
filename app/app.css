@@ -20,6 +20,8 @@ body { min-height: 100dvh; }
   border-radius: 999px; min-height: 44px; padding: 0 14px; font: inherit;
 }
 .ghost { color: var(--g2); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+a.join { display: inline-flex; align-items: center; text-decoration: none; }
 .view { padding: 8px 14px 96px; }
 h1 { font-size: 26px; line-height: 1.15; margin: 8px 0; }
 h2 { font-size: 18px; margin: 18px 0 8px; }

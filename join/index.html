@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join Stable8</title>
+  <meta name="description" content="Register for Stable8 with an email address, then pay on Whop.">
+  <link rel="icon" href="../app/icon-192.png">
+  <style>
+    body { margin: 0; background: #0B1326; color: #F5EEDE; font: 17px/1.45 system-ui, sans-serif; }
+    main { max-width: 28rem; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 { color: #F1CF6B; margin: 0 0 8px; font-size: 28px; }
+    p { color: #A3ADC2; }
+    label { display: block; margin: 14px 0 6px; }
+    input[type="email"] { width: 100%; min-height: 48px; border-radius: 10px; border: 1px solid #2A3858; background: #0F1A30; color: #F5EEDE; padding: 0 12px; font: inherit; box-sizing: border-box; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; color: #F5EEDE; }
+    .check input { width: 22px; height: 22px; margin-top: 2px; }
+    button, a.pay { display: block; width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: #F1CF6B; color: #0B1326; font: inherit; font-weight: 800; text-align: center; line-height: 48px; text-decoration: none; box-sizing: border-box; }
+    .note { background: #16213A; border: 1px solid #2A3858; border-radius: 14px; padding: 14px; margin-top: 16px; }
+    .err { color: #ffb4a8; }
+    a.back { color: #F1CF6B; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a class="back" id="back" href="../">Back</a></p>
+    <h1>Join Stable8</h1>
+    <p>Email and an 18+ confirmation. Card details are entered on Whop, not here.</p>
+    <form id="form">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label class="check"><input id="age" type="checkbox" required> I am 18 or over</label>
+      <button type="submit">Register</button>
+      <p class="err" id="err" hidden></p>
+    </form>
+    <div class="note" id="done" hidden>
+      <strong>Registered on this phone</strong>
+      <p id="who"></p>
+      <a class="pay" href="https://whop.com/stable8/">Pay on Whop</a>
+      <p>The Stable8 Whop store is open, and it has no public product yet, so a payment cannot be taken until that product is added.</p>
+    </div>
+    <p>18+ · Opinion only, not advice · BeGambleAware.org</p>
+  </main>
+  <script>
+    const KEY = 'stable8-join';
+    const form = document.getElementById('form');
+    const done = document.getElementById('done');
+    const from = new URLSearchParams(location.search).get('from');
+    document.getElementById('back').href = from === 'pack' ? '../pack/' : from === 'app' ? '../app/' : '../';
+    function show(email) {
+      form.hidden = true;
+      done.hidden = false;
+      document.getElementById('who').textContent = email;
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved && saved.email) show(saved.email);
+    } catch {}
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const age = document.getElementById('age').checked;
+      const err = document.getElementById('err');
+      if (!email || !age) {
+        err.hidden = false;
+        err.textContent = 'Enter an email and confirm you are 18 or over.';
+        return;
+      }
+      localStorage.setItem(KEY, JSON.stringify({ email, age: true, at: new Date().toISOString() }));
+      show(email);
+    });
+  </script>
+</body>
+</html>

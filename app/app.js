@@ -38,17 +38,39 @@ function allRaces() {
 }
 function findRace(id) {
   for (const m of day().meetings) {
-    const race = m.races.find((r) => r.id === id);
+    const race = m.races.find((r) => String(r.id) === String(id));
     if (race) return { meeting: m, race };
   }
-  // search other day
-  for (const d of DATA.days) {
-    for (const m of d.meetings) {
-      const race = m.races.find((r) => r.id === id);
-      if (race) return { meeting: m, race, date: d.date };
+  for (let i = 0; i < DATA.days.length; i += 1) {
+    for (const m of DATA.days[i].meetings) {
+      const race = m.races.find((r) => String(r.id) === String(id));
+      if (race) {
+        dayIndex = i;
+        return { meeting: m, race, date: DATA.days[i].date };
+      }
     }
   }
   return null;
+}
+function findMeeting(name) {
+  const here = day().meetings.find((m) => m.name === name);
+  if (here) return here;
+  for (let i = 0; i < DATA.days.length; i += 1) {
+    const found = DATA.days[i].meetings.find((m) => m.name === name);
+    if (found) {
+      dayIndex = i;
+      return found;
+    }
+  }
+  return null;
+}
+let enteredApp = false;
+function appBack(fallback) {
+  if (enteredApp) history.back();
+  else {
+    history.replaceState({ s8: 0 }, '', fallback);
+    route();
+  }
 }
 function inSlip(raceId, no) {
   return slip.some((s) => s.raceId === raceId && s.no === no);
@@ -87,6 +109,7 @@ function renderHome() {
     ${daySwitch()}
     <h1>${esc(day().label)}</h1>
     <p class="muted">${day().meetings.length} meetings · ${races.length} races. Tap a horse for form. Tap a price to add it to your slip.</p>
+    <a class="meet" href="../join/?from=app"><div class="row"><strong>Join Stable8</strong><span>Register</span></div><p class="meta">Email and 18+ only. Payment is on Whop.</p></a>
     ${festival.length ? `<div class="banner"><strong>Festival cards</strong><p class="meta">${festival.map((m) => esc(m.name)).join(' and ')} are on this card.</p><a class="meet" href="#festival">Open festival cards</a></div>` : ''}
     ${next ? `<h2>First race</h2><a class="race" href="#race/${next.id}"><div class="row"><strong>${esc(next.time)} ${esc(next.meeting)}</strong><span>${next.runners.length} ran</span></div><p class="meta">${esc(next.name)}</p></a>` : '<p>No races on this card.</p>'}
     <h2>Meetings</h2>
@@ -121,7 +144,7 @@ function renderFestival() {
 }
 
 function renderMeeting(name) {
-  const m = day().meetings.find((x) => x.name === name) || DATA.days.flatMap((d) => d.meetings).find((x) => x.name === name);
+  const m = findMeeting(name);
   if (!m) { view.innerHTML = `<button class="back" type="button" data-back="#cards">Back</button><p class="err">That meeting is not on this card.</p>`; return; }
   view.innerHTML = `
     <button class="back" type="button" data-back="#cards">Back to cards</button>
@@ -273,7 +296,6 @@ function route() {
   if (!DATA) return;
   const hash = location.hash.replace(/^#/, '') || 'home';
   const [page, arg, extra] = hash.split('/');
-  dayLabel.textContent = day().label;
   setTab();
   if (page === 'cards') renderCards();
   else if (page === 'festival') renderFestival();
@@ -283,12 +305,17 @@ function route() {
   else if (page === 'race') renderRace(arg || '');
   else if (page === 'horse') renderHorse(arg || '', extra || '');
   else renderHome();
-  view.querySelectorAll('[data-back]').forEach((btn) => btn.addEventListener('click', () => { location.hash = btn.dataset.back; }));
+  dayLabel.textContent = day().label;
+  view.querySelectorAll('[data-back]').forEach((btn) => btn.addEventListener('click', () => appBack(btn.dataset.back)));
   window.scrollTo(0, 0);
 }
 
 document.getElementById('installBtn').addEventListener('click', () => { location.hash = '#install'; });
-window.addEventListener('hashchange', route);
+history.replaceState({ s8: 0 }, '', location.href);
+window.addEventListener('hashchange', () => {
+  enteredApp = true;
+  route();
+});
 
 fetch('./data.json').then((r) => {
   if (!r.ok) throw new Error('Cards did not load');
