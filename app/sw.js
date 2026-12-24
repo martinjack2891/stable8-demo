@@ -1,5 +1,5 @@
-const CACHE = 'stable8-app-v3';
-const FILES = ['./', './index.html', './app.css', './app.js', './data.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'stable8-app-v4';
+const FILES = ['./', './index.html', './app.css', './app.js', './tracks.js', './data.json', './speed.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
   self.skipWaiting();

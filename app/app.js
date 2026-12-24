@@ -4,6 +4,7 @@ const slipCount = document.getElementById('slipCount');
 const SLIP_KEY = 'stable8-basic-slip';
 
 let DATA = null;
+let SPEED = null;
 let dayIndex = 0;
 let slip = loadSlip();
 
@@ -163,6 +164,8 @@ function renderRace(id) {
     <h1>${esc(race.time)} ${esc(meeting.name)}</h1>
     <p>${esc(race.name)}</p>
     <p class="muted">${esc(race.distance)}${race.class ? ' · Class ' + esc(race.class) : ''}${race.going ? ' · ' + esc(race.going) : ''}${race.prize ? ' · ' + esc(prizeText(race.prize)) : ''}</p>
+    ${trackMapHTML(meeting.name, race)}
+    ${speedSimHTML(race)}
     ${race.runners.map((h) => `
       <div class="runner">
         <div class="row">
@@ -170,7 +173,8 @@ function renderRace(id) {
             <strong>${esc(h.no)}. ${esc(h.name)}</strong>
             <p class="meta">${esc(h.age)}yo ${esc(h.sex)} · ${esc(h.weight || '—')} · Form ${esc(h.form || '—')}${h.or ? ' · OR ' + esc(h.or) : ''}</p>
             <p class="meta">${esc(h.jockey || 'Jockey TBC')} · ${esc(h.trainer || 'Trainer TBC')}${h.draw ? ' · Draw ' + esc(h.draw) : ''}${h.headgear ? ' · ' + esc(h.headgear) : ''}</p>
-            ${h.nr ? '' : `<p class="meta place">Simulated place ${esc(h.simPlace || '—')} of ${esc(h.simField || race.runners.filter((x) => !x.nr).length)}</p>`}
+            ${h.nr ? '' : `<p class="meta place">Form place ${esc(h.simPlace || '—')} of ${esc(h.simField || race.runners.filter((x) => !x.nr).length)}</p>`}
+            ${h.nr ? '' : `<p class="meta">${speedLine(race.id, h.no)}</p>`}
           </a>
           <button type="button" class="price${inSlip(race.id, h.no) ? ' on' : ''}" data-race="${esc(race.id)}" data-no="${esc(h.no)}" ${h.nr ? 'disabled' : ''}>${h.nr ? 'NR' : esc(h.odds || 'SP')}</button>
         </div>
@@ -193,6 +197,51 @@ function renderRace(id) {
   });
 }
 
+function speedEntry(raceId, no) {
+  return SPEED && SPEED.races[String(raceId)] && SPEED.races[String(raceId)].runners[String(no)];
+}
+function spfText(value) {
+  return value == null ? '—' : Number(value).toFixed(2);
+}
+function marginText(lengths) {
+  const n = Number(lengths);
+  if (n > 0 && n <= 0.05) return 'a nose';
+  if (n > 0.05 && n <= 0.1) return 'a short head';
+  if (n > 0.1 && n <= 0.2) return 'a head';
+  if (n > 0.2 && n <= 0.3) return 'a neck';
+  return `${lengths} lengths`;
+}
+function speedLine(raceId, no) {
+  const entry = speedEntry(raceId, no);
+  if (!entry || entry.bestSpf == null) return 'No timed course-and-distance run in the last 10';
+  const place = entry.simPlace ? `Speed place ${entry.simPlace}` : 'Speed place —';
+  const basis = entry.exact ? 'recorded winning time' : 'worked from the winning time and beaten distances';
+  return `${place} · ${spfText(entry.bestSpf)}s per furlong · ${basis}`;
+}
+function speedSimHTML(race) {
+  const block = SPEED && SPEED.races[String(race.id)];
+  const note = SPEED ? SPEED.note : 'Speed figures are not loaded.';
+  if (!block) return `<div class="sim"><strong>Course and distance speed</strong><p class="meta">${esc(note)}</p></div>`;
+  const ranked = race.runners
+    .filter((h) => !h.nr && speedEntry(race.id, h.no) && speedEntry(race.id, h.no).bestSpf != null)
+    .sort((a, b) => speedEntry(race.id, a.no).bestSpf - speedEntry(race.id, b.no).bestSpf);
+  const missing = race.runners.filter((h) => !h.nr && !(speedEntry(race.id, h.no) && speedEntry(race.id, h.no).bestSpf != null));
+  return `<div class="sim">
+    <strong>Course and distance speed</strong>
+    <p class="meta">Last 10 runs, then only the same course, distance, race type and surface. Same going is used when that run is held. Lower seconds per furlong is faster. This does not make the result certain.</p>
+    ${ranked.length ? `<ol>${ranked.map((h) => {
+      const entry = speedEntry(race.id, h.no);
+      return `<li><strong>${esc(h.name)}</strong> ${spfText(entry.bestSpf)}s/f · ${esc(entry.bestDate || '')} · ${esc(entry.filter)}${entry.exact ? ' · recorded winning time' : ' · worked figure'}</li>`;
+    }).join('')}</ol>` : '<p class="meta">No runner has a timed course-and-distance run in the last 10.</p>'}
+    ${missing.length ? `<p class="meta">No timed course-and-distance figure: ${missing.map((h) => esc(h.name)).join(', ')}.</p>` : ''}
+    <p class="meta">${esc(note)}</p>
+  </div>`;
+}
+function speedRunsHTML(raceId, no) {
+  const entry = speedEntry(raceId, no);
+  if (!entry || !entry.runs.length) return '<p class="meta">No timed course-and-distance run in the last 10.</p>';
+  return entry.runs.map((run) => `<div class="runner"><strong>${esc(run.date)} ${esc(run.course)}</strong><p class="meta">${esc(run.distance)} · ${esc(run.going)} · ${esc(run.pos)}/${esc(run.ran)}</p><p class="meta">${spfText(run.spf)}s per furlong · ${run.exact ? 'Recorded winning time ' + esc(run.winningTime) : 'Worked from winning time ' + esc(run.winningTime) + ' and ' + esc(marginText(run.lengths))}</p></div>`).join('');
+}
 function recText(rec) {
   if (!rec || !rec.runs) return 'No run held';
   return `${rec.runs} run${rec.runs === 1 ? '' : 's'}, ${rec.wins} win${rec.wins === 1 ? '' : 's'}, ${rec.places} place${rec.places === 1 ? '' : 's'}`;
@@ -225,6 +274,9 @@ function renderHorse(raceId, no) {
       <p class="meta">Stable8 speed rating ${runner.speed ? esc(runner.speed) : 'not held for this card'}</p>
       <button type="button" class="price${inSlip(race.id, runner.no) ? ' on' : ''}" data-slip ${runner.nr ? 'disabled' : ''}>${runner.nr ? 'NR' : esc(runner.odds)}</button>
     </div>
+    <h2>Course and distance speed</h2>
+    <p class="meta">${runner.nr ? 'No speed figure for a non-runner.' : speedLine(race.id, runner.no)}</p>
+    ${runner.nr ? '' : speedRunsHTML(race.id, runner.no)}
     <h2>Course and distance</h2>
     <div class="card">
       <p class="meta">From ${esc(runner.hist || 0)} previous run${(runner.hist || 0) === 1 ? '' : 's'} held.</p>
@@ -317,11 +369,15 @@ window.addEventListener('hashchange', () => {
   route();
 });
 
-fetch('./data.json').then((r) => {
-  if (!r.ok) throw new Error('Cards did not load');
-  return r.json();
-}).then((data) => {
+Promise.all([
+  fetch('./data.json').then((r) => {
+    if (!r.ok) throw new Error('Cards did not load');
+    return r.json();
+  }),
+  fetch('./speed.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+]).then(([data, speed]) => {
   DATA = data;
+  SPEED = speed;
   saveSlip();
   route();
 }).catch(() => {

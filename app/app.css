@@ -55,6 +55,11 @@ p { margin: 0 0 10px; }
 .banner { background: var(--in); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
 .stake { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--in); color: var(--tx); padding: 0 12px; font: inherit; }
 .foot { color: var(--mu); font-size: 12px; margin-top: 18px; }
+.map, .sim { background: var(--in); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 0 0 12px; }
+.map-svg { width: 100%; height: auto; display: block; margin-top: 8px; border-radius: 10px; background: #0a1224; }
+.sim ol { margin: 8px 0 0; padding-left: 1.2rem; }
+.sim li { margin: 0 0 8px; }
+.sim strong { color: var(--g2); }
 .err { color: #ffb4a8; }
 @media (min-width: 800px) {
   body { padding: 18px 0; }
