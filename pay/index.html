@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0B1326">
-  <title>Pay for Stable8 premium</title>
-  <meta name="description" content="Pay for Stable8 premium directly. Open this link from WhatsApp, confirm you are 18 or over, and pay on the secure checkout.">
+  <title>Join Stable8</title>
+  <meta name="description" content="Join Stable8 in a few steps. Leave your email, confirm you are 18 or over, and continue to payment.">
   <link rel="canonical" href="https://martinjack2891.github.io/stable8-demo/pay/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Stable8">
-  <meta property="og:title" content="Pay for Stable8 premium">
-  <meta property="og:description" content="Open this link, confirm you are 18 or over, and pay for Stable8 premium directly.">
+  <meta property="og:title" content="Join Stable8">
+  <meta property="og:description" content="Leave your email, confirm you are 18 or over, and continue to payment.">
   <meta property="og:url" content="https://martinjack2891.github.io/stable8-demo/pay/">
   <meta property="og:image" content="https://martinjack2891.github.io/stable8-demo/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -18,52 +18,70 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Stable8">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pay for Stable8 premium">
-  <meta name="twitter:description" content="Open this link, confirm you are 18 or over, and pay for Stable8 premium directly.">
+  <meta name="twitter:title" content="Join Stable8">
+  <meta name="twitter:description" content="Leave your email, confirm you are 18 or over, and continue to payment.">
   <meta name="twitter:image" content="https://martinjack2891.github.io/stable8-demo/og.jpg">
   <link rel="icon" href="../app/icon-192.png">
   <style>
-    body { margin: 0; background: #0B1326; color: #F5EEDE; font: 17px/1.45 system-ui, sans-serif; }
-    main { max-width: 28rem; margin: 0 auto; padding: 28px 18px 48px; }
-    h1 { color: #F1CF6B; margin: 0 0 8px; font-size: 28px; }
-    p, li { color: #A3ADC2; }
-    ul { padding-left: 1.2rem; }
-    .price { color: #F1CF6B; font-size: 22px; font-weight: 800; margin: 8px 0 16px; }
-    label { display: block; margin: 14px 0 6px; }
-    input[type="email"] { width: 100%; min-height: 48px; border-radius: 10px; border: 1px solid #2A3858; background: #0F1A30; color: #F5EEDE; padding: 0 12px; font: inherit; box-sizing: border-box; }
-    .check { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; color: #F5EEDE; }
-    .check input { width: 22px; height: 22px; margin-top: 2px; }
-    button, a.pay { display: block; width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: #F1CF6B; color: #0B1326; font: inherit; font-weight: 800; text-align: center; line-height: 48px; text-decoration: none; box-sizing: border-box; }
-    .note { background: #16213A; border: 1px solid #2A3858; border-radius: 14px; padding: 14px; margin-top: 16px; }
-    .err { color: #ffb4a8; }
-    a.back { color: #F1CF6B; }
+    :root {
+      --bg: #0B1326;
+      --card: #16213A;
+      --in: #12203A;
+      --line: #2C3C5C;
+      --tx: #F5EEDE;
+      --mu: #B7C0D0;
+      --g: #D4A62A;
+      --g2: #F1CF6B;
+    }
+    body { margin: 0; background: var(--bg); color: var(--tx); font: 17px/1.5 system-ui, sans-serif; }
+    main { max-width: 28rem; margin: 0 auto; padding: 24px 18px 48px; }
+    h1 { color: var(--g2); margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    p, li { color: var(--mu); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 14px 0; }
+    ol.steps { margin: 0; padding: 0; list-style: none; }
+    ol.steps li { display: flex; gap: 10px; margin: 0 0 10px; color: var(--tx); }
+    ol.steps span { flex: 0 0 26px; height: 26px; border-radius: 999px; background: rgba(241, 207, 107, 0.16); color: var(--g2); font-weight: 800; text-align: center; line-height: 26px; }
+    .price { color: var(--g2); font-size: 22px; font-weight: 800; margin: 8px 0 0; }
+    label { display: block; margin: 14px 0 6px; color: var(--tx); }
+    input[type="email"] { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--in); color: var(--tx); padding: 0 12px; font: inherit; box-sizing: border-box; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; color: var(--tx); }
+    .check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--g); }
+    button, a.pay { display: block; width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--g2); color: #0B1326; font: inherit; font-weight: 800; text-align: center; line-height: 48px; text-decoration: none; box-sizing: border-box; }
+    .note { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 16px; }
+    .note strong { color: var(--g2); }
+    .err { color: #f0c2b8; }
+    a.back { color: var(--g2); }
+    .foot { font-size: 13px; }
   </style>
 </head>
 <body>
   <main>
     <p><a class="back" id="back" href="../">Back</a></p>
-    <h1>Stable8 premium</h1>
-    <p>Pay directly on this page. Card details are entered on the secure checkout, never in the WhatsApp chat.</p>
+    <h1>Join Stable8</h1>
+    <p>Three short steps. Your card details stay on the payment page.</p>
     <p class="price" id="price" hidden></p>
-    <ul>
-      <li>Daily race intelligence pack</li>
-      <li>Stable8 app and race cards</li>
-      <li>The racing data held for members</li>
-    </ul>
-    <form id="form">
+    <div class="card">
+      <ol class="steps">
+        <li><span>1</span><div>Leave your email</div></li>
+        <li><span>2</span><div>Confirm you are 18 or over</div></li>
+        <li><span>3</span><div>Continue to payment</div></li>
+      </ol>
+      <p>This includes the daily race intelligence pack, the Stable8 app and race cards, and the racing data held for members.</p>
+    </div>
+    <form id="form" class="card">
       <label for="email">Email</label>
       <input id="email" name="email" type="email" autocomplete="email" required>
-      <label class="check"><input id="age" type="checkbox" required> I am 18 or over</label>
-      <button type="submit">Continue to payment</button>
+      <label class="check"><input id="age" type="checkbox" required> I confirm I am 18 or over</label>
+      <button type="submit">Continue</button>
       <p class="err" id="err" hidden></p>
     </form>
     <div class="note" id="ready" hidden>
-      <strong>Ready to pay</strong>
+      <strong>Thank you</strong>
       <p id="who"></p>
-      <a class="pay" id="pay" href="#">Pay now</a>
+      <a class="pay" id="pay" href="#">Continue to payment</a>
       <p id="paynote"></p>
     </div>
-    <p>18+ · Opinion only, not advice · BeGambleAware.org</p>
+    <p class="foot">18+ · Opinion only, not advice · BeGambleAware.org</p>
   </main>
   <script src="./checkout.js"></script>
   <script>
@@ -89,18 +107,19 @@
     function show(email) {
       form.hidden = true;
       ready.hidden = false;
-      document.getElementById('who').textContent = email;
+      document.getElementById('who').textContent = 'We have your email, ' + email + '.';
       const pay = document.getElementById('pay');
       const note = document.getElementById('paynote');
       if (checkout) {
         pay.href = checkout;
-        note.textContent = 'You will pay on the secure checkout. Use the same email if it asks for one.';
+        note.textContent = 'The next page is the secure checkout. If it asks for an email, use the same one.';
       } else {
         pay.removeAttribute('href');
         pay.setAttribute('aria-disabled', 'true');
-        pay.style.opacity = '0.55';
+        pay.style.opacity = '0.7';
+        pay.textContent = 'Payment opening soon';
         pay.addEventListener('click', (event) => event.preventDefault());
-        note.textContent = 'The checkout is not open yet, so a payment cannot be taken on this page.';
+        note.textContent = 'Card payment is being prepared. Your email is saved on this phone, and this page will take you through to payment as soon as it is ready.';
       }
     }
     try {
@@ -114,7 +133,7 @@
       const err = document.getElementById('err');
       if (!email || !age) {
         err.hidden = false;
-        err.textContent = 'Enter an email and confirm you are 18 or over.';
+        err.textContent = 'Please add your email and confirm you are 18 or over.';
         return;
       }
       localStorage.setItem(KEY, JSON.stringify({ email, age: true, at: new Date().toISOString() }));
