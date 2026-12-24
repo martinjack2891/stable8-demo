@@ -46,7 +46,14 @@
     const form = document.getElementById('form');
     const done = document.getElementById('done');
     const from = new URLSearchParams(location.search).get('from');
-    document.getElementById('back').href = from === 'pack' ? '../pack/' : from === 'app' ? '../app/' : '../';
+    const back = document.getElementById('back');
+    back.href = from === 'pack' ? '../pack/' : from === 'app' ? '../app/' : '../';
+    back.addEventListener('click', (event) => {
+      if (history.length > 1 && document.referrer) {
+        event.preventDefault();
+        history.back();
+      }
+    });
     function show(email) {
       form.hidden = true;
       done.hidden = false;

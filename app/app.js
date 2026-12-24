@@ -111,7 +111,7 @@ function renderHome() {
     <p class="muted">${day().meetings.length} meetings · ${races.length} races. Tap a horse for form. Tap a price to add it to your slip.</p>
     <a class="meet" href="../join/?from=app"><div class="row"><strong>Join Stable8</strong><span>Register</span></div><p class="meta">Email and 18+ only. Payment is on Whop.</p></a>
     ${festival.length ? `<div class="banner"><strong>Festival cards</strong><p class="meta">${festival.map((m) => esc(m.name)).join(' and ')} are on this card.</p><a class="meet" href="#festival">Open festival cards</a></div>` : ''}
-    ${next ? `<h2>First race</h2><a class="race" href="#race/${next.id}"><div class="row"><strong>${esc(next.time)} ${esc(next.meeting)}</strong><span>${next.runners.length} ran</span></div><p class="meta">${esc(next.name)}</p></a>` : '<p>No races on this card.</p>'}
+    ${next ? `<h2>First race</h2><a class="race" href="#race/${next.id}"><div class="row"><strong>${esc(next.time)} ${esc(next.meeting)}</strong><span>${next.runners.filter((h) => !h.nr).length} runners</span></div><p class="meta">${esc(next.name)}</p></a>` : '<p>No races on this card.</p>'}
     <h2>Meetings</h2>
     ${day().meetings.map((m) => `<a class="meet" href="#meeting/${encodeURIComponent(m.name)}"><div class="row"><strong>${esc(m.name)}</strong><span>${m.races.length} races</span></div><p class="meta">${esc(m.country)} · ${esc(m.going || m.surface || 'Going to be confirmed')}</p></a>`).join('')}
     ${foot()}`;
@@ -172,7 +172,7 @@ function renderRace(id) {
             <p class="meta">${esc(h.jockey || 'Jockey TBC')} · ${esc(h.trainer || 'Trainer TBC')}${h.draw ? ' · Draw ' + esc(h.draw) : ''}${h.headgear ? ' · ' + esc(h.headgear) : ''}</p>
             ${h.nr ? '' : `<p class="meta place">Simulated place ${esc(h.simPlace || '—')} of ${esc(h.simField || race.runners.filter((x) => !x.nr).length)}</p>`}
           </a>
-          <button type="button" class="price${inSlip(race.id, h.no) ? ' on' : ''}" data-race="${esc(race.id)}" data-no="${esc(h.no)}" ${h.nr ? 'disabled' : ''}>${h.nr ? 'NR' : esc(h.odds)}</button>
+          <button type="button" class="price${inSlip(race.id, h.no) ? ' on' : ''}" data-race="${esc(race.id)}" data-no="${esc(h.no)}" ${h.nr ? 'disabled' : ''}>${h.nr ? 'NR' : esc(h.odds || 'SP')}</button>
         </div>
       </div>`).join('')}
     ${foot()}`;
