@@ -111,7 +111,7 @@ function renderHome() {
     <h1>${esc(day().label)}</h1>
     <p class="muted">${day().meetings.length} meetings · ${races.length} races. Tap a horse for form. Tap a price to add it to your slip.</p>
     <a class="meet" href="../pay/?from=app"><div class="row"><strong>Join Stable8</strong><span>Join</span></div><p class="meta">Leave your email, confirm you are 18 or over, and continue to payment.</p></a>
-    ${festival.length ? `<div class="banner"><strong>Festival cards</strong><p class="meta">${festival.map((m) => esc(m.name)).join(' and ')} are on this card.</p><a class="meet" href="#festival">Open festival cards</a></div>` : ''}
+    ${festival.length ? `<div class="banner"><strong>Festival cards</strong><p class="meta">${festival.map((m) => esc(m.name)).join(' and ')} ${festival.length === 1 ? 'is' : 'are'} on this card.</p><a class="meet" href="#festival">Open festival cards</a></div>` : ''}
     ${next ? `<h2>First race</h2><a class="race" href="#race/${next.id}"><div class="row"><strong>${esc(next.time)} ${esc(next.meeting)}</strong><span>${next.runners.filter((h) => !h.nr).length} runners</span></div><p class="meta">${esc(next.name)}</p></a>` : '<p>No races on this card.</p>'}
     <h2>Meetings</h2>
     ${day().meetings.map((m) => `<a class="meet" href="#meeting/${encodeURIComponent(m.name)}"><div class="row"><strong>${esc(m.name)}</strong><span>${m.races.length} races</span></div><p class="meta">${esc(m.country)} · ${esc(m.going || m.surface || 'Going to be confirmed')}</p></a>`).join('')}
@@ -130,12 +130,11 @@ function renderCards() {
 }
 
 function renderFestival() {
-  const names = ['Kempton', 'Leopardstown'];
   const blocks = DATA.days.map((d) => {
-    const fest = d.meetings.filter((m) => names.includes(m.name));
+    const fest = d.meetings.filter((m) => m.festival);
     return `<h2>${esc(d.label)}</h2>` + (fest.length ? fest.map((m) => `<a class="meet" href="#meeting/${encodeURIComponent(m.name)}" data-jump="${d.date}"><div class="row"><strong>${esc(m.name)}</strong><span>${m.races.length} races</span></div><p class="meta">${esc(m.going)}</p></a>`).join('') : '<p class="muted">No festival meeting on this day.</p>');
   }).join('');
-  view.innerHTML = `<h1>Festival</h1><p class="muted">Kempton and Leopardstown, with the rest of the card one tap away.</p>${blocks}<p><a class="meet" href="#cards">See every meeting</a></p>${foot()}`;
+  view.innerHTML = `<h1>Festival</h1><p class="muted">Festival meetings on this card, with the rest of the card one tap away.</p>${blocks}<p><a class="meet" href="#cards">See every meeting</a></p>${foot()}`;
   view.querySelectorAll('[data-jump]').forEach((a) => {
     a.addEventListener('click', () => {
       const idx = DATA.days.findIndex((d) => d.date === a.dataset.jump);
